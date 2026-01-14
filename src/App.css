@@ -1,0 +1,121 @@
+:root {
+  --max-width: 1200px;
+  --gutter: 20px;
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1200px;
+  --base-font: clamp(14px, 1.6vw, 18px);
+}
+
+html {
+  font-size: var(--base-font);
+}
+
+/* Make media elements fluid */
+img, picture, video, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Fluid container padding and section spacing */
+main, .container {
+  padding-left: clamp(12px, 2.5vw, var(--gutter));
+  padding-right: clamp(12px, 2.5vw, var(--gutter));
+}
+
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: clamp(40px, 6vw, 80px) 0;
+  border-bottom: 1px solid rgba(52, 152, 219, 0.1);
+}
+
+.section:last-of-type {
+  border-bottom: none;
+}
+
+.section-title {
+  text-align: center;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  margin-bottom: clamp(24px, 4vw, 60px);
+  position: relative;
+  color: #ecf0f1;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #3498db, #e74c3c);
+  margin: 20px auto 0;
+  border-radius: 2px;
+}
+
+/* Fade in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth transitions */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.slide-in {
+  animation: slideInLeft 0.6s ease-out forwards;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section {
+    padding: 50px 0;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    margin-bottom: 40px;
+  }
+
+  main {
+    padding: 0 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .section {
+    padding: 30px 0;
+  }
+}
