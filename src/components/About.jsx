@@ -9,37 +9,33 @@ export default function About() {
         <div className="about-content">
           <div className="about-text">
             <p>
-              I'm a passionate Full Stack Developer with a keen interest in building 
-              modern web applications. With expertise in React, JavaScript, and various 
-              backend technologies, I love transforming ideas into elegant solutions.
+              I’m a Full Stack Developer focused on building modern, 
+              responsive web applications using React and JavaScript. I enjoy working across the stack, 
+              from crafting clean user interfaces to implementing reliable backend logic.
             </p>
             <p>
-              When I'm not coding, you can find me exploring new technologies, contributing 
-              to open source, or helping others learn to code. I believe in continuous learning 
-              and staying updated with the latest industry trends.
-            </p>
-            <p>
-              My goal is to create web experiences that are not only visually appealing 
-              but also highly functional and user-friendly.
+              Outside of coding, I spend time exploring new technologies and improving my understanding
+              of how real-world applications are designed and scaled. I value writing clean,
+              readable code and learning through building.
             </p>
           </div>
 
           <div className="about-stats">
             <div className="stat">
-              <div className="stat-number">5+</div>
-              <div className="stat-label">Years Experience</div>
+              <div className="stat-number">Junior</div>
+              <div className="stat-label">Level</div>
             </div>
             <div className="stat">
-              <div className="stat-number">50+</div>
+              <div className="stat-number">10+</div>
               <div className="stat-label">Projects Completed</div>
             </div>
             <div className="stat">
-              <div className="stat-number">30+</div>
-              <div className="stat-label">Happy Clients</div>
+              <div className="stat-number">100+</div>
+              <div className="stat-label">Github Commits</div>
             </div>
             <div className="stat">
-              <div className="stat-number">15+</div>
-              <div className="stat-label">Technologies</div>
+              <div className="stat-number">20+</div>
+              <div className="stat-label">UI Components Built</div>
             </div>
           </div>
         </div>
