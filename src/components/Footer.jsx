@@ -20,25 +20,27 @@ export default function Footer() {
         <div className="footer-section">
           <h4>Social</h4>
           <ul>
-            <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter</a></li>
+            <li><a href="https://github.com/Saswata2006" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/saswataduity-bhuin-1b0ab8323/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://x.com/SaswataBhuin" target="_blank" rel="noopener noreferrer">Twitter</a></li>
+            <li><a href="https://www.instagram.com/call_me_saswata/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://leetcode.com/u/saswataduitybhuin/" target="_blank" rel="noopener noreferrer">Leetcode</a></li>
           </ul>
         </div>
 
         <div className="footer-section">
-          <h4>Quick Links</h4>
+          <h4>Quick connect</h4>
           <ul>
-            <li><a href="#contact">Get In Touch</a></li>
-            <li><a href="#projects">View Work</a></li>
-            <li><a href="#skills">Skills</a></li>
+            <li><p>saswataduity.bhuin2024@nst.rishihood.edu.in</p></li>
+            <li><p>Linkedin: Saswataduity Bhuin</p></li>
+            <li><p>GitHub: Saswata2006</p></li>
           </ul>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <p>&copy; {currentYear} Saswata Portfolio. All rights reserved.</p>
-        <p>Crafted with ❤️ using React & Vite</p>
+        <p>&copy; {currentYear} Saswata. All rights reserved.</p>
+        <p>Built with React & Vite.</p>
       </div>
     </footer>
   )
