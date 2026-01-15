@@ -37,11 +37,11 @@
   box-shadow: 0 10px 30px rgba(52, 152, 219, 0.2);
 }
 
-.contact-icon {
+/* .contact-icon {
   font-size: 2rem;
   min-width: 50px;
   text-align: center;
-}
+} */
 
 .contact-details {
   display: flex;

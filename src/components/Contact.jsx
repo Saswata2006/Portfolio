@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import emailjs from '@emailjs/browser'
 import './Contact.css'
 
 export default function Contact() {
@@ -9,6 +10,7 @@ export default function Contact() {
   })
 
   const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -18,21 +20,50 @@ export default function Contact() {
     }))
   }
 
+  // const handleSubmit = (e) => {
+  //   e.preventDefault()
+  //   // Here you would typically send the form data to a server
+  //   console.log('Form submitted:', formData)
+  //   setSubmitted(true)
+  //   setTimeout(() => {
+  //     setSubmitted(false)
+  //     setFormData({ name: '', email: '', message: '' })
+  //   }, 3000)
+  // }
+
   const handleSubmit = (e) => {
-    e.preventDefault()
-    // Here you would typically send the form data to a server
-    console.log('Form submitted:', formData)
-    setSubmitted(true)
-    setTimeout(() => {
-      setSubmitted(false)
+  e.preventDefault()
+  setLoading(true)
+
+  emailjs
+    .send(
+      import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      {
+        name: formData.name,
+        email: formData.email,
+        message: formData.message,
+      },
+      import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+    )
+    .then(() => {
+      setSubmitted(true)
       setFormData({ name: '', email: '', message: '' })
-    }, 3000)
-  }
+      setTimeout(() => setSubmitted(false), 3000)
+    })
+    .catch((error) => {
+      console.error('EmailJS Error:', error)
+      alert('Failed to send message. Try again.')
+    })
+    .finally(() => {
+      setLoading(false)
+    })
+}
 
   const contacts = [
-    { icon: '📧', label: 'Email', value: 'your.email@example.com', link: 'mailto:your.email@example.com' },
-    { icon: '💼', label: 'LinkedIn', value: 'linkedin.com/in/yourprofile', link: 'https://linkedin.com' },
-    { icon: '🐙', label: 'GitHub', value: 'github.com/yourprofile', link: 'https://github.com' }
+    {label: 'Email', value: 'saswatabhuin72729282@gmail.com', link: 'mailto:saswatabhuin72729282@gmail.com' },
+    {label: 'LinkedIn', value: 'linkedin.com/in/Saswataduity-Bhuin', link: 'https://www.linkedin.com/in/saswataduity-bhuin-1b0ab8323/' },
+    {label: 'GitHub', value: 'github.com/Saswata2006', link: 'https://github.com/Saswata2006' }
   ]
 
   return (
@@ -43,8 +74,8 @@ export default function Contact() {
         <div className="contact-content">
           <div className="contact-info">
             <p className="contact-intro">
-              I'm always interested in hearing about new projects and opportunities. 
-              Feel free to reach out if you have any questions or want to collaborate!
+              Have a project in mind or want to connect? Feel free to reach out.
+              I’m always open to discussing ideas, opportunities, and collaborations.
             </p>
 
             <div className="contact-methods">
@@ -56,7 +87,7 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span className="contact-icon">{contact.icon}</span>
+                  {/* <span className="contact-icon">{contact.icon}</span> */}
                   <div className="contact-details">
                     <div className="contact-label">{contact.label}</div>
                     <div className="contact-value">{contact.value}</div>
@@ -106,8 +137,8 @@ export default function Contact() {
               ></textarea>
             </div>
 
-            <button type="submit" className="btn btn-primary">
-              {submitted ? '✓ Message Sent!' : 'Send Message'}
+            <button type="submit" className="btn btn-primary" disabled={loading}>
+              {submitted ? '✓ Message Sent!' : 'Let’s Talk'}
             </button>
           </form>
         </div>

@@ -4,15 +4,15 @@ export default function Skills() {
   const skillCategories = [
     {
       category: 'Frontend',
-      skills: ['React', 'JavaScript', 'CSS3', 'HTML5', 'Tailwind CSS', 'Redux']
+      skills: [ 'HTML5', 'CSS3', 'React', 'JavaScript', 'TypeScript', 'Tailwind CSS']
     },
     {
       category: 'Backend',
-      skills: ['Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'REST APIs', 'GraphQL']
+      skills: ['Node.js', 'Express','MySQL', 'MongoDB', 'PostgreSQL', 'REST APIs']
     },
     {
       category: 'Tools & Others',
-      skills: ['Git', 'Docker', 'Webpack', 'Vite', 'NPM', 'Firebase']
+      skills: ['Git','Pyhon', 'Docker', 'Webpack', 'Vite', 'NPM', 'Firebase', ]
     }
   ]
 
