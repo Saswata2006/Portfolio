@@ -1,6 +1,6 @@
 # Portfolio 2.0
 
-Next.js App Router foundation for Saswata's portfolio. The design direction is **The Minimalist Engineer**. Content and final sections are pending review.
+Next.js App Router portfolio for Saswata. The visual direction is **Modern Creative Minimalism**: colour, full-colour photography, expressive typography, and measured motion. Project case studies and contact details await verification.
 
 ## Requirements
 

@@ -19,7 +19,7 @@
 - `src/types`: shared domain types.
 - `public/images` and `public/branding`: approved legacy assets.
 
-The home page is a token demonstration, not the final design. About, Projects, Lab, and Contact are route placeholders. Project detail slugs return 404 until projects are verified. Contact delivery is not implemented.
+The homepage and all routes share the creative design system. Project detail routes show owner-supplied titles with clearly pending case studies; unknown slugs return a styled 404. Contact delivery is not implemented.
 
 ## Future implementation decisions
 

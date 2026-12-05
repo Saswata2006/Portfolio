@@ -1,28 +1,9 @@
-# Design system foundation
+# Modern Creative Minimalism
 
-**Direction:** The Minimalist Engineer — Swiss editorial minimalism, structured grids, generous whitespace, typography led hierarchy, and restrained interaction.
+The site uses colour, photography, expressive type, and measured motion. The light palette starts with Pearl `#F8F7FC`, Midnight `#17172B`, Indigo `#6366F1`, Lavender `#C4B5FD`, Mint `#99E2CA`, and Peach `#FFD2B8`. Semantic tokens in `src/app/globals.css` use deeper indigo `#4F46D9` for readable light-theme links and actions. Dark mode uses midnight surfaces, near-white text, a light lavender accent, and lighter muted text. Section backgrounds vary; large contact panels use a deeper fixed indigo for readable white text.
 
-## Tokens
+Geist and Geist Mono remain local. The container caps at 82rem with responsive gutters. Display headings use a close tracking scale; labels use Mono. Rounded photo frames and small shadows add warmth without turning every section into a card.
 
-| Token  | Value     | Purpose                  |
-| ------ | --------- | ------------------------ |
-| Paper  | `#F7F7F2` | Default canvas           |
-| Ink    | `#171717` | Primary text             |
-| Stone  | `#EAEAE4` | Rules and quiet surfaces |
-| Muted  | `#626262` | Secondary text           |
-| Forest | `#365C49` | Accent and focus         |
+Motion is layered through Motion's viewport reveals, horizontal entrances, staggered cards, image parallax, hover feedback, route templates, and scroll progress. Lenis applies only on fine-pointer devices when reduced motion is off. Native scrolling remains available on touch devices and for reduced-motion users. The design uses no generic photos or fabricated screenshots.
 
-Tokens live as CSS variables and Tailwind v4 theme colors. The default is light; variable based colors leave room for a later dark theme.
-
-## Typography and layout
-
-- Geist for prose and headings; Geist Mono for labels and technical details.
-- `display`, `heading`, `body-large`, and `eyebrow` establish the initial hierarchy.
-- The page container caps at 80rem, with responsive gutters.
-- Spacing variables use a 0.25rem base and selected larger steps; Tailwind utilities handle component spacing.
-
-## Accessibility and motion
-
-- Focus-visible outlines use Forest and an offset so keyboard focus is clear.
-- Motion is optional and must respect `prefers-reduced-motion`.
-- Final components should be checked for contrast, keyboard operation, semantic structure, and small-screen behavior.
+All interactive elements expose focus rings. Navigation uses active route indicators and a keyboard-operable mobile Sheet. `next-themes` persists light, dark, or system preference. The page includes a skip link and descriptive portrait alt text.

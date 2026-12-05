@@ -1,0 +1,46 @@
+import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
+import { site } from '@/config/site'
+export function Footer() {
+  return (
+    <footer className="relative overflow-hidden bg-[#17172b] py-16 text-white">
+      <div
+        aria-hidden="true"
+        className="bg-indigo/30 absolute -right-20 -bottom-40 h-96 w-96 rounded-full blur-3xl"
+      />
+      <div className="container-page relative grid gap-12 md:grid-cols-2">
+        <div>
+          <Link href="/" className="wordmark">
+            saswata<span className="text-lavender">.</span>
+          </Link>
+          <p className="mt-5 max-w-sm leading-relaxed text-white/75">
+            Exploring the space between code, data, and intelligent design.
+          </p>
+        </div>
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap items-start gap-6 md:justify-end"
+        >
+          {site.navigation.map((item) => (
+            <Link
+              className="hover:text-mint text-sm text-white/80 transition-colors"
+              key={item.href}
+              href={item.href}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <p className="eyebrow text-white/60">
+          © {new Date().getFullYear()} Saswata
+        </p>
+        <a
+          href="#top"
+          className="inline-flex items-center gap-2 text-sm text-white md:justify-self-end"
+        >
+          Back to top <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+    </footer>
+  )
+}
