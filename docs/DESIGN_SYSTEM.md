@@ -10,4 +10,8 @@ All interactive elements expose focus rings. Navigation uses active route indica
 
 ## Technical skills
 
-The eight-domain Bento grid varies card size and uses Lavender, Mint, Peach, and Indigo surfaces. Cards reveal in staggered order and lift slightly on hover. Concrete technology badges appear only where the repository demonstrates use: Next.js, React, TypeScript, Tailwind CSS, Git, and npm. Other cards are clearly labeled areas of exploration while the owner confirms specific skills. Brand SVGs come from Simple Icons 16.39.0 (CC0-1.0); brand names and marks remain the property of their owners.
+The eight-domain Bento grid varies card size and uses Lavender, Mint, Peach, and Indigo surfaces. Cards reveal in staggered order and lift slightly on hover. Named technology badges are backed by this portfolio or reviewed project code and link to internal case studies where relevant. Unverified domains remain areas of exploration. Brand SVGs come from Simple Icons 16.39.0 (CC0-1.0); brand names and marks remain the property of their owners.
+
+## Project presentation
+
+Featured case studies use alternating editorial layouts, generous type, and large colour-coded media. Until original screenshots are approved, each project has a decorative typographic cover. The cover does not imitate an application interface. Real images use Next.js Image with reserved aspect ratios, parallax in the feature surface, and an accessible enlargement dialog in the gallery. The Projects page uses native buttons with `aria-pressed` and a live result count for category filtering. Case study sections render only when supported content exists.

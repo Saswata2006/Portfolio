@@ -107,6 +107,18 @@ try {
             status: expected,
             overflow: false,
           })
+          if (
+            (route === '/projects' || route.startsWith('/projects/')) &&
+            ((width === 390 && theme === 'light') ||
+              (width === 1440 && theme === 'dark'))
+          ) {
+            const name = `${route.slice(1).replaceAll('/', '-')}-${width}-${theme}.png`
+            await page.screenshot({
+              path: `${artifacts}/${name}`,
+              animations: 'disabled',
+            })
+            report.screenshots.push(name)
+          }
           if (route === '/' && (width === 390 || width === 1440)) {
             const name = `home-${width}-${theme}.png`
             await page.screenshot({
@@ -157,6 +169,53 @@ try {
   await page.goForward()
   await page.waitForURL('**/projects')
   report.interactions.push('navigation and browser back/forward')
+  const filters = page.getByRole('group', {
+    name: 'Filter projects by category',
+  })
+  await filters.getByRole('button', { name: 'Data Science' }).click()
+  assert.equal(
+    await page.locator('[aria-label="Project collection"] article').count(),
+    1,
+  )
+  assert.ok(
+    await page
+      .getByRole('heading', { name: 'Fraud Risk Intelligence' })
+      .isVisible(),
+  )
+  await filters.getByRole('button', { name: 'Client Work' }).click()
+  assert.equal(
+    await page.locator('[aria-label="Project collection"] article').count(),
+    1,
+  )
+  assert.ok(
+    await page.getByRole('heading', { name: 'Advocate Portfolio' }).isVisible(),
+  )
+  await filters.getByRole('button', { name: 'All Projects' }).click()
+  assert.equal(
+    await page.locator('[aria-label="Project collection"] article').count(),
+    3,
+  )
+  report.interactions.push('accessible project category filtering')
+  await page
+    .locator('[aria-label="Project collection"] article')
+    .filter({ hasText: 'Fraud Risk Intelligence' })
+    .getByRole('link')
+    .click()
+  await page.waitForURL('**/projects/fraud-risk-intelligence')
+  assert.ok(
+    await page
+      .getByRole('heading', { name: 'Results and evaluation' })
+      .isVisible(),
+  )
+  assert.equal(await page.locator('main img').count(), 0)
+  assert.equal(
+    await page.getByRole('button', { name: /Enlarge image:/ }).count(),
+    0,
+  )
+  assert.equal(await page.getByText('Project visual pending').count(), 0)
+  report.interactions.push(
+    'case study navigation and image-free media fallback',
+  )
   await page.goto(baseURL)
   const parallaxBefore = await page
     .locator('[data-parallax]')

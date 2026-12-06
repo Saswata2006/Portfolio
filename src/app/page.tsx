@@ -5,7 +5,7 @@ import { education } from '@/content/education'
 import { Button } from '@/components/ui/button'
 import { Reveal } from '@/components/shared/reveal'
 import { ParallaxImage } from '@/components/shared/parallax-image'
-import { ProjectImageFrame } from '@/components/shared/project-media'
+import { ProjectVisual } from '@/components/shared/project-visual'
 import { projects } from '@/content/projects'
 import { SkillsBento } from '@/components/sections/skills-bento'
 
@@ -135,25 +135,64 @@ export default function HomePage() {
               </Link>
             </div>
           </Reveal>
-          <div className="grid gap-8 lg:grid-cols-3">
-            {projects.map((project, index) => (
-              <Reveal key={project.slug} delay={index * 0.1}>
-                <div className="group">
-                  <ProjectImageFrame title={project.title} />
-                  <div className="mt-5 flex items-start justify-between gap-4">
-                    <h3 className="text-2xl font-semibold tracking-tight">
+          <div>
+            {projects
+              .filter((project) => project.featured)
+              .map((project, index) => (
+                <article
+                  key={project.slug}
+                  className="border-border grid gap-10 border-t py-12 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-16"
+                >
+                  <Reveal
+                    direction={index % 2 ? 'right' : 'left'}
+                    className={index % 2 ? 'lg:order-2' : ''}
+                  >
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      aria-label={`Read the ${project.title} case study`}
+                      className="block"
+                    >
+                      <ProjectVisual project={project} large />
+                    </Link>
+                  </Reveal>
+                  <Reveal direction={index % 2 ? 'left' : 'right'} delay={0.08}>
+                    <p className="eyebrow text-accent mb-5">
+                      {project.category} / {project.status}
+                    </p>
+                    <h3 className="text-4xl leading-tight font-semibold tracking-[-.06em] md:text-5xl">
                       {project.title}
                     </h3>
-                    <span className="eyebrow text-muted-foreground">
-                      0{index + 1}
-                    </span>
-                  </div>
-                  <p className="text-muted-foreground mt-2 text-sm">
-                    Case study and images awaiting verification.
-                  </p>
-                </div>
-              </Reveal>
-            ))}
+                    <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
+                      {project.summary}
+                    </p>
+                    {project.caseStudy.problem && (
+                      <p className="text-muted-foreground mt-4 max-w-xl leading-relaxed">
+                        {project.caseStudy.problem}
+                      </p>
+                    )}
+                    <ul
+                      className="mt-7 flex flex-wrap gap-2"
+                      aria-label={`${project.title} technologies`}
+                    >
+                      {project.stack.slice(0, 5).map((technology) => (
+                        <li
+                          key={technology}
+                          className="border-border bg-surface rounded-full border px-3 py-2 text-xs font-medium"
+                        >
+                          {technology}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="text-accent mt-9 inline-flex items-center gap-2 font-medium underline underline-offset-8"
+                    >
+                      Explore case study{' '}
+                      <ArrowUpRight size={17} aria-hidden="true" />
+                    </Link>
+                  </Reveal>
+                </article>
+              ))}
           </div>
         </div>
       </section>

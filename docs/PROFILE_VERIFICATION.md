@@ -10,7 +10,7 @@ This document separates owner-confirmed identity and education from skills and a
 - Minor: **Finance**.
 - Positioning: Computer Science engineering student interested in software, data, machine learning, AI, finance, and full-stack engineering. This is an interest statement, not a proficiency or employment claim.
 - Portrait: `public/images/sb.jpg`, 853 × 1280 pixels, shown in its original full colour using Next.js Image.
-- Project titles supplied by the owner: Fraud Risk Intelligence, Khoj, and Advocate Portfolio. Descriptions, ownership details, technologies, links, results, and screenshots are still unverified.
+- Project titles supplied by the owner: Fraud Risk Intelligence, Khoj, and Advocate Portfolio. Evidence-backed descriptions, technology stacks, and conservative case studies are now published; contribution scope, external links, and screenshots still need approval. See `docs/PROJECT_VERIFICATION.md`.
 - Current repository use supports Next.js, React, TypeScript, JavaScript, Tailwind CSS, Git, GitHub, and npm. A tool being used in this repository does not establish proficiency.
 
 ## Further review
@@ -32,17 +32,17 @@ The `Education` type supports all these fields; dates, coursework, and milestone
 
 ## Technical skills review
 
-The evidence labels below describe what this repository or the legacy inventory actually supports. They are **not** proficiency ratings. The published Bento grid continues to show its existing repository-evidenced badges only. Link technologies to project pages only after those case studies document the implementation.
+The evidence labels below describe what this repository, reviewed project sources, or the legacy inventory actually supports. They are **not** proficiency ratings. The Bento grid now links supported technologies to internal case studies; unsupported claims remain unpublished. See `docs/SKILLS_VERIFICATION.md` and `docs/PROJECT_VERIFICATION.md`.
 
-| Domain           | Technologies to review                               | Current evidence                                                                                                                                             |
-| ---------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Data Science     | Python, Pandas, NumPy, Matplotlib, Seaborn, Tableau  | Legacy `Pyhon` entry likely refers to Python but needs confirmation. No evidence for the others.                                                             |
-| Machine Learning | Scikit-learn, PyTorch, XGBoost, SHAP                 | No project or repository evidence yet.                                                                                                                       |
-| Generative AI    | LangGraph, OpenAI API, Groq, ChromaDB                | No project or repository evidence yet.                                                                                                                       |
-| Frontend         | React, Next.js, TypeScript, JavaScript, Tailwind CSS | Current portfolio source demonstrates use of all five.                                                                                                       |
-| Backend          | Node.js, Express, Prisma, REST APIs                  | Legacy self-description lists Node.js, Express, and REST APIs. Current npm tooling does not demonstrate backend work. No Prisma evidence.                    |
-| Databases        | MySQL, PostgreSQL, MongoDB, DuckDB                   | Legacy self-description lists the first three; no project evidence or DuckDB evidence.                                                                       |
-| Cloud and tools  | AWS, Git, GitHub, Vercel, Streamlit                  | Git history and GitHub remote demonstrate Git/GitHub use. Owner reports a Vercel deployment, but usage details are unverified. No AWS or Streamlit evidence. |
+| Domain           | Technologies to review                               | Current evidence                                                                                                                                    |
+| ---------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Data Science     | Python, Pandas, NumPy, Matplotlib, Seaborn, Tableau  | Fraud Risk Intelligence source documents Python, Pandas, NumPy, and Matplotlib. Seaborn and Tableau need separate project evidence.                 |
+| Machine Learning | Scikit-learn, PyTorch, XGBoost, SHAP                 | Fraud Risk Intelligence source documents scikit-learn, XGBoost, and SHAP. PyTorch remains unsupported.                                              |
+| Generative AI    | LangGraph, OpenAI API, Groq, ChromaDB                | No reviewed project evidence yet.                                                                                                                   |
+| Frontend         | React, Next.js, TypeScript, JavaScript, Tailwind CSS | Current portfolio source demonstrates all five; Khoj and Advocate Portfolio support several through separate codebases.                             |
+| Backend          | Node.js, Express, Prisma, REST APIs                  | Khoj demonstrates Prisma and Next.js route handlers. Node.js, Express, and REST APIs remain legacy self-descriptions pending contribution evidence. |
+| Databases        | MySQL, PostgreSQL, MongoDB, DuckDB                   | Khoj demonstrates PostgreSQL; Fraud Risk Intelligence demonstrates DuckDB. MySQL and MongoDB need separate contribution evidence.                   |
+| Cloud and tools  | AWS, Git, GitHub, Vercel, Streamlit                  | Git/GitHub are evident in this repository; Fraud Risk Intelligence documents Streamlit. AWS and Vercel proficiency remain unverified.               |
 
 Ask the owner which project or repository demonstrates each claimed technology, what they personally built, and whether the evidence may be linked. `src/content/skills-review.ts` stores the candidate list and current evidence status.
 
@@ -60,4 +60,4 @@ Keep the original files as a source of truth. Provide an accurate description, o
 
 - Approved résumé PDF and a verified download path; no résumé link is currently shown.
 - Owner-approved social profiles and public contact channel. Legacy inventory contains candidate links, but public social content remains empty until confirmation.
-- Original project screenshots, verified case studies, and approved project destinations; see `docs/ASSET_REQUIREMENTS.md`.
+- Original project screenshots, approved project destinations, and confirmed personal contribution details; see `docs/ASSET_REQUIREMENTS.md` and `docs/PROJECT_VERIFICATION.md`.

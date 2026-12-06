@@ -1,29 +1,67 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { ArrowLeft } from 'lucide-react'
+import { ProjectCaseStudy } from '@/components/sections/project-case-study'
 import { InnerPage } from '@/components/shared/inner-page'
-import { ProjectGallery } from '@/components/shared/project-media'
+import { ProjectVisual } from '@/components/shared/project-visual'
+import { Reveal } from '@/components/shared/reveal'
+import { site } from '@/config/site'
 import { projects } from '@/content/projects'
-export default async function ProjectPage({
+
+type PageProps = { params: Promise<{ slug: string }> }
+
+export function generateStaticParams() {
+  return projects.map(({ slug }) => ({ slug }))
+}
+
+export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
+}: PageProps): Promise<Metadata> {
+  const { slug } = await params
+  const project = projects.find((item) => item.slug === slug)
+  if (!project) return {}
+  return {
+    title: `${project.title} | ${site.name}`,
+    description: project.summary,
+  }
+}
+
+export default async function ProjectPage({ params }: PageProps) {
   const { slug } = await params
   const project = projects.find((item) => item.slug === slug)
   if (!project) notFound()
   return (
     <InnerPage
-      label="Project / Case study"
+      label={`Project / ${project.category}`}
       title={project.title}
-      intro="A verified case study is being prepared. Project details, results, and original screenshots will appear here when confirmed."
-      tone="peach"
+      intro={project.summary}
+      tone={project.tone}
     >
-      <section className="container-page py-24">
-        <ProjectGallery images={project.images} title={project.title} />
-        <p className="text-muted-foreground mt-8 max-w-xl text-sm">
-          Original project screenshots and technical details are pending
-          verification.
-        </p>
+      <section
+        className="container-page py-16 lg:py-24"
+        aria-label={`${project.title} overview`}
+      >
+        <Reveal>
+          <ProjectVisual project={project} large />
+          <div className="text-muted-foreground mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+            <span>{project.category}</span>
+            <span>{project.status}</span>
+            {project.images.length > 0 && (
+              <span>{project.images.length} project images</span>
+            )}
+          </div>
+        </Reveal>
       </section>
+      <ProjectCaseStudy project={project} />
+      <div className="container-page pb-12">
+        <Link
+          href="/projects"
+          className="text-accent inline-flex items-center gap-2 font-medium underline underline-offset-8"
+        >
+          <ArrowLeft size={17} aria-hidden="true" /> All projects
+        </Link>
+      </div>
     </InnerPage>
   )
 }

@@ -13,7 +13,7 @@
 - `src/app`: routes, root layout, metadata, and global styling.
 - `src/components`: reusable layout, section, shared, and UI components as the site develops.
 - `src/config`: nonsecret site configuration.
-- `src/content`: verified, typed biography and project content after review.
+- `src/content`: verified, typed biography and public project content, plus separate review-only candidates.
 - `src/content/profile.ts` and `education.ts`: owner-confirmed identity and education used by public routes and metadata.
 - `src/content/skills-review.ts`: candidate technical skills kept out of public route imports pending evidence.
 - `src/hooks`: client hooks only when interaction needs them.
@@ -21,7 +21,7 @@
 - `src/types`: shared domain types.
 - `public/images` and `public/branding`: approved legacy assets.
 
-The homepage and all routes share the creative design system. Project detail routes show owner-supplied titles with clearly pending case studies; unknown slugs return a styled 404. Contact delivery is not implemented.
+The homepage and all routes share the creative design system. `src/content/projects.ts` holds evidence-backed public case studies, while `projects-review.ts` keeps unverified titles out of routes. `ProjectCollection` owns accessible client-side filtering; server-rendered case study pages use optional typed sections. `ProjectVisual` supplies decorative typography when an image is absent, and `ProjectGallery` renders only with approved images. Unknown slugs return a styled 404. Contact delivery is not implemented.
 
 ## Future implementation decisions
 

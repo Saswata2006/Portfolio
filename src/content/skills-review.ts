@@ -10,19 +10,31 @@ export type ReviewSkillGroup = {
   skills: readonly ReviewSkill[]
 }
 
-/** Review only. Public badges remain in skills.ts until claims are confirmed. */
+/** Review ledger; the subset shown publicly is defined in skills.ts. */
 export const skillsForReview = [
   {
     domain: 'Data Science',
     skills: [
       {
         name: 'Python',
-        evidence: 'Legacy skills list has a likely typo: “Pyhon”.',
-        status: 'needs-confirmation',
+        evidence: 'Fraud Risk Intelligence source and README.',
+        status: 'repository-evidenced',
       },
-      { name: 'Pandas', evidence: null, status: 'needs-confirmation' },
-      { name: 'NumPy', evidence: null, status: 'needs-confirmation' },
-      { name: 'Matplotlib', evidence: null, status: 'needs-confirmation' },
+      {
+        name: 'Pandas',
+        evidence: 'Fraud Risk Intelligence source and README.',
+        status: 'repository-evidenced',
+      },
+      {
+        name: 'NumPy',
+        evidence: 'Fraud Risk Intelligence README.',
+        status: 'repository-evidenced',
+      },
+      {
+        name: 'Matplotlib',
+        evidence: 'Fraud Risk Intelligence README.',
+        status: 'repository-evidenced',
+      },
       { name: 'Seaborn', evidence: null, status: 'needs-confirmation' },
       { name: 'Tableau', evidence: null, status: 'needs-confirmation' },
     ],
@@ -30,10 +42,22 @@ export const skillsForReview = [
   {
     domain: 'Machine Learning',
     skills: [
-      { name: 'Scikit-learn', evidence: null, status: 'needs-confirmation' },
+      {
+        name: 'Scikit-learn',
+        evidence: 'Fraud Risk Intelligence model source and README.',
+        status: 'repository-evidenced',
+      },
       { name: 'PyTorch', evidence: null, status: 'needs-confirmation' },
-      { name: 'XGBoost', evidence: null, status: 'needs-confirmation' },
-      { name: 'SHAP', evidence: null, status: 'needs-confirmation' },
+      {
+        name: 'XGBoost',
+        evidence: 'Fraud Risk Intelligence benchmark source and README.',
+        status: 'repository-evidenced',
+      },
+      {
+        name: 'SHAP',
+        evidence: 'Fraud Risk Intelligence explanation source and README.',
+        status: 'repository-evidenced',
+      },
     ],
   },
   {
@@ -89,10 +113,15 @@ export const skillsForReview = [
         evidence: 'Legacy self-description only.',
         status: 'legacy-self-described',
       },
-      { name: 'Prisma', evidence: null, status: 'needs-confirmation' },
+      {
+        name: 'Prisma',
+        evidence: 'Khoj schema and services.',
+        status: 'repository-evidenced',
+      },
       {
         name: 'REST APIs',
-        evidence: 'Legacy self-description only.',
+        evidence:
+          'Legacy self-description; clarify personal contribution to API design.',
         status: 'legacy-self-described',
       },
     ],
@@ -107,15 +136,19 @@ export const skillsForReview = [
       },
       {
         name: 'PostgreSQL',
-        evidence: 'Legacy self-description only.',
-        status: 'legacy-self-described',
+        evidence: 'Khoj schema and services.',
+        status: 'repository-evidenced',
       },
       {
         name: 'MongoDB',
         evidence: 'Legacy self-description only.',
         status: 'legacy-self-described',
       },
-      { name: 'DuckDB', evidence: null, status: 'needs-confirmation' },
+      {
+        name: 'DuckDB',
+        evidence: 'Fraud Risk Intelligence analysis source and README.',
+        status: 'repository-evidenced',
+      },
     ],
   },
   {
@@ -137,7 +170,11 @@ export const skillsForReview = [
         evidence: 'Deployment reported by owner; hands-on use unverified.',
         status: 'needs-confirmation',
       },
-      { name: 'Streamlit', evidence: null, status: 'needs-confirmation' },
+      {
+        name: 'Streamlit',
+        evidence: 'Fraud Risk Intelligence dashboard source and README.',
+        status: 'repository-evidenced',
+      },
     ],
   },
 ] as const satisfies readonly ReviewSkillGroup[]
