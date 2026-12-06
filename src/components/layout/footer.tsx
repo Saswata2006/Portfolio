@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { site } from '@/config/site'
+import { socials } from '@/content/socials'
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-[#17172b] py-16 text-white">
@@ -32,6 +33,20 @@ export function Footer() {
             </Link>
           ))}
         </nav>
+        <div className="flex flex-wrap gap-5 md:col-span-2">
+          {socials.map((social) => (
+            <a
+              key={social.kind}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-mint text-sm text-white/80 transition-colors"
+            >
+              {social.label}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ))}
+        </div>
         <p className="eyebrow text-white/60">
           © {new Date().getFullYear()} {site.name}
         </p>

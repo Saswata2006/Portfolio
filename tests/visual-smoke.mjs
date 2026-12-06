@@ -276,6 +276,127 @@ try {
   await page.waitForTimeout(400)
   assert.ok(await page.evaluate(() => scrollY > 0))
   report.interactions.push('keyboard scrolling')
+
+  await page.goto(`${baseURL}/contact`, { waitUntil: 'networkidle' })
+  const contact = page.getByRole('form', { name: 'Contact form' })
+  assert.equal(await contact.getByRole('textbox').count(), 4)
+  assert.equal(
+    await page.getByRole('link', { name: /Preview PDF|Download PDF/ }).count(),
+    0,
+  )
+  assert.equal(
+    await page
+      .getByRole('link', { name: /GitHub.*opens in a new tab/i })
+      .count(),
+    2,
+  )
+  assert.equal(
+    await page.getByRole('link', { name: /LinkedIn|LeetCode/i }).count(),
+    0,
+  )
+  report.interactions.push('approved GitHub and missing résumé fallback')
+
+  await contact.getByRole('button', { name: 'Send message' }).click()
+  assert.ok(
+    await page.getByText('Please correct the highlighted fields.').isVisible(),
+  )
+  assert.ok(await page.getByText('Enter your full name.').isVisible())
+  report.interactions.push('client-side contact validation')
+
+  const validContact = {
+    name: 'Test Sender',
+    email: 'sender@example.com',
+    subject: 'Portfolio question',
+    message: 'This is a test message long enough for validation.',
+    website: '',
+  }
+  const apiHeaders = { 'Content-Type': 'application/json' }
+  const invalid = await page.request.post(`${baseURL}/api/contact`, {
+    data: { ...validContact, subject: 'Injected\r\nBcc: test@example.com' },
+  })
+  assert.equal(invalid.status(), 400)
+  const wrongType = await page.request.post(`${baseURL}/api/contact`, {
+    headers: { 'Content-Type': 'text/plain' },
+    data: JSON.stringify(validContact),
+  })
+  assert.equal(wrongType.status(), 415)
+  const crossOrigin = await page.request.post(`${baseURL}/api/contact`, {
+    headers: { Origin: 'https://other.example' },
+    data: validContact,
+  })
+  assert.equal(crossOrigin.status(), 403)
+  const oversized = await page.request.post(`${baseURL}/api/contact`, {
+    data: { ...validContact, message: 'x'.repeat(20000) },
+  })
+  assert.equal(oversized.status(), 413)
+  const unicodeAtLimit = await page.request.post(`${baseURL}/api/contact`, {
+    data: { ...validContact, message: '界'.repeat(4000) },
+  })
+  assert.equal(unicodeAtLimit.status(), 503)
+  const spam = await page.request.post(`${baseURL}/api/contact`, {
+    headers: apiHeaders,
+    data: { ...validContact, website: 'https://spam.example' },
+  })
+  assert.equal(spam.status(), 200)
+  const unavailable = await page.request.post(`${baseURL}/api/contact`, {
+    headers: apiHeaders,
+    data: validContact,
+  })
+  assert.equal(unavailable.status(), 503)
+  report.interactions.push(
+    'server validation, size limit, honeypot, and missing configuration',
+  )
+
+  await contact
+    .getByRole('textbox', { name: 'Full name' })
+    .fill(validContact.name)
+  await contact
+    .getByRole('textbox', { name: 'Email address' })
+    .fill(validContact.email)
+  await contact
+    .getByRole('textbox', { name: 'Subject' })
+    .fill(validContact.subject)
+  await contact
+    .getByRole('textbox', { name: 'Message' })
+    .fill(validContact.message)
+  await page.route('**/api/contact', async (route) => {
+    assert.equal(route.request().method(), 'POST')
+    await new Promise((resolve) => setTimeout(resolve, 250))
+    await route.fulfill({
+      status: 502,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        message: 'Message delivery failed. Please try again later.',
+      }),
+    })
+  })
+  await contact.getByRole('button', { name: 'Send message' }).click()
+  await contact.getByRole('button', { name: 'Sending…' }).waitFor()
+  assert.equal(
+    await contact.getByRole('button', { name: 'Sending…' }).isDisabled(),
+    true,
+  )
+  await page
+    .getByText('Message delivery failed. Please try again later.')
+    .waitFor()
+  await page.unroute('**/api/contact')
+  report.interactions.push('contact pending state and mocked provider error')
+
+  await page.route('**/api/contact', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ message: 'Your message was sent.' }),
+    })
+  })
+  await contact.getByRole('button', { name: 'Send message' }).click()
+  await page.getByText('Your message was sent.').waitFor()
+  assert.equal(
+    await contact.getByRole('textbox', { name: 'Full name' }).inputValue(),
+    '',
+  )
+  await page.unroute('**/api/contact')
+  report.interactions.push('mocked contact success feedback and form reset')
   await desktop.close()
 
   const mobile = await browser.newContext({
@@ -337,6 +458,13 @@ try {
   assert.equal(
     await n
       .getByRole('heading', { name: /Building intelligent systems/i })
+      .isVisible(),
+    true,
+  )
+  await n.goto(`${baseURL}/contact`)
+  assert.equal(
+    await n
+      .getByRole('heading', { name: 'Tell me what’s on your mind.' })
       .isVisible(),
     true,
   )

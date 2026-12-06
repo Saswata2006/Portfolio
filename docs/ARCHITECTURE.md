@@ -21,11 +21,11 @@
 - `src/types`: shared domain types.
 - `public/images` and `public/branding`: approved legacy assets.
 
-The homepage and all routes share the creative design system. `src/content/projects.ts` holds evidence-backed public case studies, while `projects-review.ts` keeps unverified titles out of routes. `ProjectCollection` owns accessible client-side filtering; server-rendered case study pages use optional typed sections. `ProjectVisual` supplies decorative typography when an image is absent, and `ProjectGallery` renders only with approved images. Unknown slugs return a styled 404. Contact delivery is not implemented.
+The homepage and all routes share the creative design system. `src/content/projects.ts` holds evidence-backed public case studies, while `projects-review.ts` keeps unverified titles out of routes. `ProjectCollection` owns accessible client-side filtering; server-rendered case study pages use optional typed sections. `ProjectVisual` supplies decorative typography when an image is absent, and `ProjectGallery` renders only with approved images. Unknown slugs return a styled 404. The contact form uses shared Zod validation and a bounded server route; delivery remains unavailable until owner-approved provider and distributed limiter setup. See `docs/CONTACT_SETUP.md`.
 
 ## Future implementation decisions
 
 - Keep content and metadata on the server; isolate Motion, theme controls, and forms in small client components.
 - Review each old project claim before creating detail routes or external links.
-- Validate contact input server side and add rate limiting before enabling delivery.
+- Keep contact delivery fail-closed until provider credentials and distributed rate limiting are configured and tested.
 - Add meaningful accessibility and responsive tests when interactive UI exists.

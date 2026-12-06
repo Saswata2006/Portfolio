@@ -32,14 +32,14 @@ Do not publish these as completed work without validating ownership, scope, link
 
 ## Contact and social links (confirm before publishing)
 
-- Contact section email: saswatabhuin72729282@gmail.com.
-- Footer email: saswataduity.bhuin2024@nst.rishihood.edu.in.
-- GitHub: https://github.com/Saswata2006
-- LinkedIn: https://www.linkedin.com/in/saswataduity-bhuin-1b0ab8323/
-- X: https://x.com/SaswataBhuin
-- Instagram: https://www.instagram.com/call_me_saswata/
-- LeetCode: https://leetcode.com/u/saswataduitybhuin/
-- Legacy contact form uses EmailJS browser SDK with `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_PUBLIC_KEY`. These are variable names only. Contact delivery is deferred to a later phase.
+- Legacy contact section: personal mailbox candidate; publication not approved.
+- Legacy footer: institutional mailbox candidate; publication not approved.
+- GitHub: verified profile; owner approved publication in Phase 9.
+- LinkedIn: profile candidate; publication not approved.
+- X: profile candidate; publication not approved.
+- Instagram: profile candidate; publication not approved.
+- LeetCode: profile candidate; publication not approved.
+- Legacy contact form used EmailJS browser SDK with `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_PUBLIC_KEY`. These are variable names only; the integration was retired during framework migration.
 
 ## Assets
 

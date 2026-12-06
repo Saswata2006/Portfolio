@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:visual": "node tests/visual-smoke.mjs"
+    "test:visual": "node tests/visual-smoke.mjs",
+    "test:contact": "node --test tests/contact-rate-limit.mjs tests/contact-delivery.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

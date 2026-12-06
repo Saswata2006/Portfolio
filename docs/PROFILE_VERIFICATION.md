@@ -58,6 +58,6 @@ Keep the original files as a source of truth. Provide an accurate description, o
 
 ## Other missing material
 
-- Approved résumé PDF and a verified download path; no résumé link is currently shown.
-- Owner-approved social profiles and public contact channel. Legacy inventory contains candidate links, but public social content remains empty until confirmation.
+- Approved résumé PDF for `public/documents/resume.pdf`; the contact page hides preview and download actions until it exists.
+- GitHub profile is owner-approved and published on the contact page and footer. LinkedIn, LeetCode, and public email remain unconfirmed. See `docs/CONTACT_SETUP.md`.
 - Original project screenshots, approved project destinations, and confirmed personal contribution details; see `docs/ASSET_REQUIREMENTS.md` and `docs/PROJECT_VERIFICATION.md`.

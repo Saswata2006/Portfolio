@@ -81,4 +81,8 @@ export type Project = {
   images: readonly ProjectImage[]
   links?: readonly ProjectLink[]
 }
-export type SocialLink = { label: string; href: `https://${string}` }
+export type SocialLink = {
+  kind: 'github' | 'linkedin' | 'leetcode' | 'email'
+  label: string
+  href: `https://${string}` | `mailto:${string}`
+}
