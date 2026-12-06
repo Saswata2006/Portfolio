@@ -10,8 +10,9 @@ export function Footer() {
       />
       <div className="container-page relative grid gap-12 md:grid-cols-2">
         <div>
-          <Link href="/" className="wordmark">
-            saswata<span className="text-lavender">.</span>
+          <Link href="/" className="wordmark" aria-label={`${site.name} home`}>
+            {site.wordmark}
+            <span className="text-lavender">.</span>
           </Link>
           <p className="mt-5 max-w-sm leading-relaxed text-white/75">
             Exploring the space between code, data, and intelligent design.
@@ -32,7 +33,7 @@ export function Footer() {
           ))}
         </nav>
         <p className="eyebrow text-white/60">
-          © {new Date().getFullYear()} Saswata
+          © {new Date().getFullYear()} {site.name}
         </p>
         <a
           href="#top"

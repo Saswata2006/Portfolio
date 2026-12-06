@@ -36,8 +36,9 @@ export function Header() {
   return (
     <header className="border-border/70 bg-background/90 sticky top-0 z-40 border-b backdrop-blur-xl">
       <div className="container-page flex h-20 items-center justify-between gap-4">
-        <Link href="/" className="wordmark" aria-label="Saswata home">
-          saswata<span className="text-accent">.</span>
+        <Link href="/" className="wordmark" aria-label={`${site.name} home`}>
+          {site.wordmark}
+          <span className="text-accent">.</span>
         </Link>
         <nav
           aria-label="Main navigation"

@@ -1,6 +1,6 @@
 # Portfolio 2.0
 
-Next.js App Router portfolio for Saswata. The visual direction is **Modern Creative Minimalism**: colour, full-colour photography, expressive typography, and measured motion. Project case studies and contact details await verification.
+Next.js App Router portfolio for Saswataduity Bhuin, a B.Tech Computer Science Engineering student at Newton School of Technology with a minor in Finance. The visual direction is **Modern Creative Minimalism**: colour, full-colour photography, expressive typography, and measured motion. Project case studies and contact details await verification.
 
 ## Requirements
 
@@ -29,6 +29,6 @@ The visual suite uses headless Chrome, tests six viewport widths in both themes,
 
 ## Environment
 
-The current foundation does not send contact messages. `.env.example` lists legacy EmailJS variable names for a later phase. Never commit `.env` or provider credentials. The existing local `.env` is preserved.
+The current foundation does not send contact messages. `.env.example` lists legacy EmailJS variable names for a later phase. Never commit `.env` or provider credentials. If a local `.env` is supplied, Git ignores it.
 
-See [architecture](docs/ARCHITECTURE.md), [design system](docs/DESIGN_SYSTEM.md), and [content inventory](docs/CONTENT_INVENTORY.md).
+See [architecture](docs/ARCHITECTURE.md), [design system](docs/DESIGN_SYSTEM.md), [content inventory](docs/CONTENT_INVENTORY.md), and [profile verification](docs/PROFILE_VERIFICATION.md).

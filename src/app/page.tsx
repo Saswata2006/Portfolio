@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react'
 import { profile } from '@/content/profile'
+import { education } from '@/content/education'
 import { Button } from '@/components/ui/button'
 import { Reveal } from '@/components/shared/reveal'
 import { ParallaxImage } from '@/components/shared/parallax-image'
@@ -19,7 +20,7 @@ export default function HomePage() {
           <div className="relative z-10">
             <Reveal>
               <p className="eyebrow text-accent mb-8">
-                Computer science / data / engineering
+                {profile.name} / Computer science engineering
               </p>
               <h1 id="hero-title" className="display max-w-[12ch]">
                 Building <span className="text-accent">intelligent</span>{' '}
@@ -61,17 +62,17 @@ export default function HomePage() {
             <Reveal direction="right" delay={0.12}>
               <div className="photo-frame bg-surface relative rotate-2 rounded-[2.5rem] p-3">
                 <ParallaxImage
-                  src="/images/sb.jpg"
-                  alt="Saswata, in a full-colour portrait"
+                  src={profile.portrait.src}
+                  alt={profile.portrait.alt}
                   priority
                   sizes="(min-width:1024px) 42vw, 90vw"
                   className="aspect-[4/5] rounded-[2rem]"
                 />
               </div>
             </Reveal>
-            <div className="eyebrow text-muted-foreground relative mt-6 flex justify-between">
-              <span>Portrait / Saswata</span>
-              <span>01 — 04</span>
+            <div className="eyebrow text-muted-foreground relative mt-6 flex flex-wrap justify-between gap-2">
+              <span>Portrait / {profile.name}</span>
+              <span>Full colour</span>
             </div>
           </div>
         </div>
@@ -93,8 +94,8 @@ export default function HomePage() {
           <p className="eyebrow text-accent mb-6">A little about me</p>
           <div className="bg-peach/35 relative max-w-sm rounded-[2rem] p-5">
             <ParallaxImage
-              src="/images/sb.jpg"
-              alt="A second crop of Saswata's portrait"
+              src={profile.portrait.src}
+              alt=""
               sizes="(min-width:1024px) 28vw, 80vw"
               className="aspect-square rounded-[1.5rem]"
             />
@@ -106,8 +107,7 @@ export default function HomePage() {
             <span className="text-accent">software, data, and people.</span>
           </h2>
           <p className="text-muted-foreground mt-8 max-w-2xl text-lg leading-relaxed">
-            I’m a Computer Science engineering student exploring how thoughtful
-            engineering and intelligent tools can make complex ideas useful.
+            {profile.aboutIntro}
           </p>
           <Link
             href="/about"
@@ -167,19 +167,27 @@ export default function HomePage() {
             </h2>
           </Reveal>
           <div className="border-lavender border-l-2 pl-8">
-            <Reveal direction="right">
-              <div className="before:bg-indigo relative pb-12 before:absolute before:top-1 before:-left-[39px] before:h-4 before:w-4 before:rounded-full">
-                <p className="eyebrow text-accent">Present focus</p>
-                <h3 className="mt-3 text-2xl font-semibold">
-                  Computer Science engineering
-                </h3>
-                <p className="text-muted-foreground mt-3 leading-relaxed">
-                  Exploring full-stack development, data science, machine
-                  learning, AI, and finance. Confirmed education and project
-                  milestones will be added here.
-                </p>
-              </div>
-            </Reveal>
+            {education.map((entry) => (
+              <Reveal
+                key={`${entry.institution}-${entry.degree}`}
+                direction="right"
+              >
+                <div className="before:bg-indigo relative pb-12 before:absolute before:top-1 before:-left-[39px] before:h-4 before:w-4 before:rounded-full">
+                  <p className="eyebrow text-accent">Education</p>
+                  <h3 className="mt-3 text-2xl font-semibold">
+                    {entry.institution}
+                  </h3>
+                  <p className="text-muted-foreground mt-3 leading-relaxed">
+                    {entry.degree}
+                  </p>
+                  {entry.minor && (
+                    <p className="text-muted-foreground mt-1 leading-relaxed">
+                      Minor in {entry.minor}
+                    </p>
+                  )}
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>

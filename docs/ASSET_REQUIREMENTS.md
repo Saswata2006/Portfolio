@@ -2,6 +2,8 @@
 
 The preserved portrait is `public/images/sb.jpg`. It is shown in full colour. A higher-resolution replacement can use the same path after the owner approves it; preserve the subject’s natural appearance and provide accurate alt text.
 
+For additional personal images, use `public/images/profile/professional.webp`, `casual.webp`, and `academic.webp` after receiving original, approved photographs. Keep their natural colours and document a meaningful alt description and preferred crop. These files are not present yet. See `docs/PROFILE_VERIFICATION.md` for the review checklist.
+
 No original project screenshots were found in the repository. The image-first project components accept multiple `ProjectImage` objects. After receiving approved screenshots, place them at paths such as:
 
 - `public/projects/fraud-risk-intelligence/01.webp`

@@ -14,6 +14,8 @@
 - `src/components`: reusable layout, section, shared, and UI components as the site develops.
 - `src/config`: nonsecret site configuration.
 - `src/content`: verified, typed biography and project content after review.
+- `src/content/profile.ts` and `education.ts`: owner-confirmed identity and education used by public routes and metadata.
+- `src/content/skills-review.ts`: candidate technical skills kept out of public route imports pending evidence.
 - `src/hooks`: client hooks only when interaction needs them.
 - `src/lib`: small shared utilities and validation.
 - `src/types`: shared domain types.

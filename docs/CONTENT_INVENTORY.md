@@ -2,6 +2,8 @@
 
 This records legacy portfolio content before framework migration. It is a source inventory, not a verified biography or publishing approval. No environment values are recorded.
 
+The owner later confirmed the full name, degree, institution, and Finance minor. Their current publication status is recorded in `docs/PROFILE_VERIFICATION.md`; the historical observations below remain unchanged.
+
 ## Identity and positioning
 
 - Display name: Saswata; site label: Saswata.dev.
