@@ -1,10 +1,11 @@
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react'
 import { profile } from '@/content/profile'
+import { education } from '@/content/education'
 import { Button } from '@/components/ui/button'
 import { Reveal } from '@/components/shared/reveal'
 import { ParallaxImage } from '@/components/shared/parallax-image'
-import { ProjectImageFrame } from '@/components/shared/project-media'
+import { ProjectVisual } from '@/components/shared/project-visual'
 import { projects } from '@/content/projects'
 import { SkillsBento } from '@/components/sections/skills-bento'
 
@@ -19,7 +20,7 @@ export default function HomePage() {
           <div className="relative z-10">
             <Reveal>
               <p className="eyebrow text-accent mb-8">
-                Computer science / data / engineering
+                {profile.name} / Computer science engineering
               </p>
               <h1 id="hero-title" className="display max-w-[12ch]">
                 Building <span className="text-accent">intelligent</span>{' '}
@@ -61,17 +62,17 @@ export default function HomePage() {
             <Reveal direction="right" delay={0.12}>
               <div className="photo-frame bg-surface relative rotate-2 rounded-[2.5rem] p-3">
                 <ParallaxImage
-                  src="/images/sb.jpg"
-                  alt="Saswata, in a full-colour portrait"
+                  src={profile.portrait.src}
+                  alt={profile.portrait.alt}
                   priority
                   sizes="(min-width:1024px) 42vw, 90vw"
                   className="aspect-[4/5] rounded-[2rem]"
                 />
               </div>
             </Reveal>
-            <div className="eyebrow text-muted-foreground relative mt-6 flex justify-between">
-              <span>Portrait / Saswata</span>
-              <span>01 — 04</span>
+            <div className="eyebrow text-muted-foreground relative mt-6 flex flex-wrap justify-between gap-2">
+              <span>Portrait / {profile.name}</span>
+              <span>Full colour</span>
             </div>
           </div>
         </div>
@@ -93,8 +94,8 @@ export default function HomePage() {
           <p className="eyebrow text-accent mb-6">A little about me</p>
           <div className="bg-peach/35 relative max-w-sm rounded-[2rem] p-5">
             <ParallaxImage
-              src="/images/sb.jpg"
-              alt="A second crop of Saswata's portrait"
+              src={profile.portrait.src}
+              alt=""
               sizes="(min-width:1024px) 28vw, 80vw"
               className="aspect-square rounded-[1.5rem]"
             />
@@ -106,8 +107,7 @@ export default function HomePage() {
             <span className="text-accent">software, data, and people.</span>
           </h2>
           <p className="text-muted-foreground mt-8 max-w-2xl text-lg leading-relaxed">
-            I’m a Computer Science engineering student exploring how thoughtful
-            engineering and intelligent tools can make complex ideas useful.
+            {profile.aboutIntro}
           </p>
           <Link
             href="/about"
@@ -135,25 +135,64 @@ export default function HomePage() {
               </Link>
             </div>
           </Reveal>
-          <div className="grid gap-8 lg:grid-cols-3">
-            {projects.map((project, index) => (
-              <Reveal key={project.slug} delay={index * 0.1}>
-                <div className="group">
-                  <ProjectImageFrame title={project.title} />
-                  <div className="mt-5 flex items-start justify-between gap-4">
-                    <h3 className="text-2xl font-semibold tracking-tight">
+          <div>
+            {projects
+              .filter((project) => project.featured)
+              .map((project, index) => (
+                <article
+                  key={project.slug}
+                  className="border-border grid gap-10 border-t py-12 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-16"
+                >
+                  <Reveal
+                    direction={index % 2 ? 'right' : 'left'}
+                    className={index % 2 ? 'lg:order-2' : ''}
+                  >
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      aria-label={`Read the ${project.title} case study`}
+                      className="block"
+                    >
+                      <ProjectVisual project={project} large />
+                    </Link>
+                  </Reveal>
+                  <Reveal direction={index % 2 ? 'left' : 'right'} delay={0.08}>
+                    <p className="eyebrow text-accent mb-5">
+                      {project.category} / {project.status}
+                    </p>
+                    <h3 className="text-4xl leading-tight font-semibold tracking-[-.06em] md:text-5xl">
                       {project.title}
                     </h3>
-                    <span className="eyebrow text-muted-foreground">
-                      0{index + 1}
-                    </span>
-                  </div>
-                  <p className="text-muted-foreground mt-2 text-sm">
-                    Case study and images awaiting verification.
-                  </p>
-                </div>
-              </Reveal>
-            ))}
+                    <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
+                      {project.summary}
+                    </p>
+                    {project.caseStudy.problem && (
+                      <p className="text-muted-foreground mt-4 max-w-xl leading-relaxed">
+                        {project.caseStudy.problem}
+                      </p>
+                    )}
+                    <ul
+                      className="mt-7 flex flex-wrap gap-2"
+                      aria-label={`${project.title} technologies`}
+                    >
+                      {project.stack.slice(0, 5).map((technology) => (
+                        <li
+                          key={technology}
+                          className="border-border bg-surface rounded-full border px-3 py-2 text-xs font-medium"
+                        >
+                          {technology}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="text-accent mt-9 inline-flex items-center gap-2 font-medium underline underline-offset-8"
+                    >
+                      Explore case study{' '}
+                      <ArrowUpRight size={17} aria-hidden="true" />
+                    </Link>
+                  </Reveal>
+                </article>
+              ))}
           </div>
         </div>
       </section>
@@ -167,19 +206,27 @@ export default function HomePage() {
             </h2>
           </Reveal>
           <div className="border-lavender border-l-2 pl-8">
-            <Reveal direction="right">
-              <div className="before:bg-indigo relative pb-12 before:absolute before:top-1 before:-left-[39px] before:h-4 before:w-4 before:rounded-full">
-                <p className="eyebrow text-accent">Present focus</p>
-                <h3 className="mt-3 text-2xl font-semibold">
-                  Computer Science engineering
-                </h3>
-                <p className="text-muted-foreground mt-3 leading-relaxed">
-                  Exploring full-stack development, data science, machine
-                  learning, AI, and finance. Confirmed education and project
-                  milestones will be added here.
-                </p>
-              </div>
-            </Reveal>
+            {education.map((entry) => (
+              <Reveal
+                key={`${entry.institution}-${entry.degree}`}
+                direction="right"
+              >
+                <div className="before:bg-indigo relative pb-12 before:absolute before:top-1 before:-left-[39px] before:h-4 before:w-4 before:rounded-full">
+                  <p className="eyebrow text-accent">Education</p>
+                  <h3 className="mt-3 text-2xl font-semibold">
+                    {entry.institution}
+                  </h3>
+                  <p className="text-muted-foreground mt-3 leading-relaxed">
+                    {entry.degree}
+                  </p>
+                  {entry.minor && (
+                    <p className="text-muted-foreground mt-1 leading-relaxed">
+                      Minor in {entry.minor}
+                    </p>
+                  )}
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>

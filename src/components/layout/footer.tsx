@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { site } from '@/config/site'
+import { socials } from '@/content/socials'
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-[#17172b] py-16 text-white">
@@ -10,8 +11,9 @@ export function Footer() {
       />
       <div className="container-page relative grid gap-12 md:grid-cols-2">
         <div>
-          <Link href="/" className="wordmark">
-            saswata<span className="text-lavender">.</span>
+          <Link href="/" className="wordmark" aria-label={`${site.name} home`}>
+            {site.wordmark}
+            <span className="text-lavender">.</span>
           </Link>
           <p className="mt-5 max-w-sm leading-relaxed text-white/75">
             Exploring the space between code, data, and intelligent design.
@@ -31,8 +33,22 @@ export function Footer() {
             </Link>
           ))}
         </nav>
+        <div className="flex flex-wrap gap-5 md:col-span-2">
+          {socials.map((social) => (
+            <a
+              key={social.kind}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-mint text-sm text-white/80 transition-colors"
+            >
+              {social.label}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ))}
+        </div>
         <p className="eyebrow text-white/60">
-          © {new Date().getFullYear()} Saswata
+          © {new Date().getFullYear()} {site.name}
         </p>
         <a
           href="#top"

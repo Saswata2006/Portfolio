@@ -1,6 +1,6 @@
 /**
- * Published technologies are limited to tools evidenced by this repository.
- * Other domains are interests until the portfolio owner confirms specific skills.
+ * Published technologies are limited to tools evidenced by this portfolio or
+ * a reviewed project repository. A badge shows use, not proficiency.
  */
 export type SkillDomain = {
   id: string
@@ -8,25 +8,74 @@ export type SkillDomain = {
   description: string
   tone: 'lavender' | 'mint' | 'peach' | 'indigo'
   size: 'wide' | 'standard'
-  technologies: readonly { name: string; logo: string; evidence: string }[]
+  technologies: readonly {
+    name: string
+    logo?: string
+    evidence: string
+    projectSlug?: string
+  }[]
 }
 
 export const skillDomains = [
   {
     id: 'data',
     title: 'Data Science and Analytics',
-    description: 'Exploring how data can clarify complex questions.',
+    description:
+      'Data exploration and analysis documented in the fraud research prototype.',
     tone: 'lavender',
     size: 'wide',
-    technologies: [],
+    technologies: [
+      {
+        name: 'Python',
+        logo: '/icons/skills/python.svg',
+        evidence: 'Fraud Risk Intelligence repository',
+        projectSlug: 'fraud-risk-intelligence',
+      },
+      {
+        name: 'Pandas',
+        logo: '/icons/skills/pandas.svg',
+        evidence: 'Fraud Risk Intelligence repository',
+        projectSlug: 'fraud-risk-intelligence',
+      },
+      {
+        name: 'DuckDB',
+        logo: '/icons/skills/duckdb.svg',
+        evidence: 'Fraud Risk Intelligence repository',
+        projectSlug: 'fraud-risk-intelligence',
+      },
+      {
+        name: 'Streamlit',
+        logo: '/icons/skills/streamlit.svg',
+        evidence: 'Fraud Risk Intelligence dashboard',
+        projectSlug: 'fraud-risk-intelligence',
+      },
+    ],
   },
   {
     id: 'machine-learning',
     title: 'Machine Learning',
-    description: 'An area of study where models meet practical problems.',
+    description:
+      'Model comparison and explanations in the fraud research prototype.',
     tone: 'mint',
     size: 'standard',
-    technologies: [],
+    technologies: [
+      {
+        name: 'scikit-learn',
+        logo: '/icons/skills/scikitlearn.svg',
+        evidence: 'Fraud Risk Intelligence repository',
+        projectSlug: 'fraud-risk-intelligence',
+      },
+      {
+        name: 'XGBoost',
+        evidence: 'Fraud Risk Intelligence benchmark',
+        projectSlug: 'fraud-risk-intelligence',
+      },
+      {
+        name: 'SHAP',
+        evidence: 'Fraud Risk Intelligence explanations',
+        projectSlug: 'fraud-risk-intelligence',
+      },
+    ],
   },
   {
     id: 'generative-ai',
@@ -47,41 +96,64 @@ export const skillDomains = [
       {
         name: 'Next.js',
         logo: '/icons/skills/nextdotjs.svg',
-        evidence: 'Current portfolio',
+        evidence: 'Current portfolio and Khoj',
+        projectSlug: 'khoj',
       },
       {
         name: 'React',
         logo: '/icons/skills/react.svg',
-        evidence: 'Current portfolio',
+        evidence: 'Current portfolio and Advocate Portfolio',
+        projectSlug: 'advocate-portfolio',
       },
       {
         name: 'TypeScript',
         logo: '/icons/skills/typescript.svg',
-        evidence: 'Current portfolio',
+        evidence: 'Current portfolio and Khoj',
+        projectSlug: 'khoj',
       },
       {
         name: 'Tailwind CSS',
         logo: '/icons/skills/tailwindcss.svg',
-        evidence: 'Current portfolio',
+        evidence: 'Current portfolio and Advocate Portfolio',
+        projectSlug: 'advocate-portfolio',
       },
     ],
   },
   {
     id: 'backend',
     title: 'Backend Engineering',
-    description: 'Interested in the systems and APIs behind useful products.',
+    description: 'Server-side route handling documented in Khoj.',
     tone: 'peach',
     size: 'standard',
-    technologies: [],
+    technologies: [
+      {
+        name: 'Next.js Route Handlers',
+        logo: '/icons/skills/nextdotjs.svg',
+        evidence: 'Khoj route handlers',
+        projectSlug: 'khoj',
+      },
+    ],
   },
   {
     id: 'databases',
     title: 'Databases',
-    description:
-      'Exploring reliable ways to structure and work with information.',
+    description: 'Relational storage and typed data access documented in Khoj.',
     tone: 'lavender',
     size: 'standard',
-    technologies: [],
+    technologies: [
+      {
+        name: 'PostgreSQL',
+        logo: '/icons/skills/postgresql.svg',
+        evidence: 'Khoj schema and services',
+        projectSlug: 'khoj',
+      },
+      {
+        name: 'Prisma',
+        logo: '/icons/skills/prisma.svg',
+        evidence: 'Khoj schema and services',
+        projectSlug: 'khoj',
+      },
+    ],
   },
   {
     id: 'tools',

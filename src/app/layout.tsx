@@ -5,11 +5,13 @@ import './globals.css'
 import { Providers } from '@/components/layout/providers'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
+import { site } from '@/config/site'
+import { profile } from '@/content/profile'
 
 export const metadata: Metadata = {
-  title: 'Saswata | Portfolio',
-  description:
-    'A portfolio foundation for a Computer Science engineering student.',
+  title: `${site.name} | Portfolio`,
+  description: `${site.name} is a B.Tech Computer Science Engineering student at Newton School of Technology with a minor in Finance, exploring data science, machine learning, AI, and full-stack engineering.`,
+  authors: [{ name: profile.name }],
 }
 
 export default function RootLayout({

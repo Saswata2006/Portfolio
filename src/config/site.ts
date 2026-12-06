@@ -1,5 +1,8 @@
+import { profile } from '@/content/profile'
+
 export const site = {
-  name: 'Saswata',
+  name: profile.name,
+  wordmark: 'saswata',
   navigation: [
     { label: 'Work', href: '/projects' },
     { label: 'About', href: '/about' },

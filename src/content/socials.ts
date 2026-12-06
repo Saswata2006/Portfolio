@@ -1,3 +1,6 @@
 import type { SocialLink } from '@/types/portfolio'
-// Publish only after the inventory entries are confirmed.
-export const socials: readonly SocialLink[] = []
+
+// Add only owner-approved public profiles and contact addresses here.
+export const socials: readonly SocialLink[] = [
+  { kind: 'github', label: 'GitHub', href: 'https://github.com/Saswata2006' },
+]
