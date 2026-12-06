@@ -6,33 +6,8 @@ import { Reveal } from '@/components/shared/reveal'
 import { ParallaxImage } from '@/components/shared/parallax-image'
 import { ProjectImageFrame } from '@/components/shared/project-media'
 import { projects } from '@/content/projects'
+import { SkillsBento } from '@/components/sections/skills-bento'
 
-const themes = [
-  {
-    number: '01',
-    label: 'Data science & analytics',
-    note: 'Finding patterns and asking better questions.',
-    tone: 'bg-lavender/35',
-  },
-  {
-    number: '02',
-    label: 'Machine learning & AI',
-    note: 'Exploring intelligent, useful systems.',
-    tone: 'bg-mint/35',
-  },
-  {
-    number: '03',
-    label: 'Full-stack engineering',
-    note: 'Building thoughtful experiences from end to end.',
-    tone: 'bg-peach/40',
-  },
-  {
-    number: '04',
-    label: 'Finance & technology',
-    note: 'Understanding decisions through data and software.',
-    tone: 'bg-indigo/15',
-  },
-] as const
 export default function HomePage() {
   return (
     <main id="main-content">
@@ -182,38 +157,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section id="skills-preview" className="container-page py-24 lg:py-36">
-        <Reveal>
-          <p className="eyebrow text-accent mb-6">Engineering interests</p>
-          <h2 className="heading max-w-3xl">
-            A broad toolkit, guided by{' '}
-            <span className="text-accent">curiosity.</span>
-          </h2>
-        </Reveal>
-        <div className="mt-14 grid gap-4 md:grid-cols-2">
-          {themes.map((item, index) => (
-            <Reveal
-              key={item.number}
-              direction={index % 2 ? 'right' : 'left'}
-              delay={index * 0.06}
-            >
-              <div
-                className={`${item.tone} border-border/60 min-h-44 rounded-[1.5rem] border p-7 transition-transform duration-300 hover:-translate-y-1`}
-              >
-                <span className="eyebrow text-muted-foreground">
-                  {item.number} / Focus
-                </span>
-                <h3 className="mt-7 text-2xl font-semibold tracking-tight">
-                  {item.label}
-                </h3>
-                <p className="text-muted-foreground mt-2 text-sm">
-                  {item.note}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <SkillsBento />
       <section id="journey" className="bg-surface py-24 lg:py-32">
         <div className="container-page grid gap-12 lg:grid-cols-2">
           <Reveal>

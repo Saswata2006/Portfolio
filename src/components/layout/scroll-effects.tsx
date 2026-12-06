@@ -71,6 +71,7 @@ export function ScrollEffects() {
   }, [reduced, path])
   return (
     <motion.div
+      data-scroll-progress
       aria-hidden="true"
       className="bg-accent fixed inset-x-0 top-0 z-50 h-1 origin-left"
       style={{ scaleX: reduced ? scrollYProgress : scaleX }}

@@ -21,9 +21,11 @@ npm run lint
 npm run typecheck
 npm run build
 npm run format:check
+npm run test:visual
 ```
 
 `npm run format` applies Prettier and Tailwind class ordering.
+The visual suite uses headless Chrome, tests six viewport widths in both themes, and saves screenshots and a JSON report under `tests/artifacts/`. Set `PORTFOLIO_TEST_URL` to a running local server and `PLAYWRIGHT_CHROME_PATH` if Chrome is installed outside the default macOS path.
 
 ## Environment
 

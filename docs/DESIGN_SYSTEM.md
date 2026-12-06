@@ -7,3 +7,7 @@ Geist and Geist Mono remain local. The container caps at 82rem with responsive g
 Motion is layered through Motion's viewport reveals, horizontal entrances, staggered cards, image parallax, hover feedback, route templates, and scroll progress. Lenis applies only on fine-pointer devices when reduced motion is off. Native scrolling remains available on touch devices and for reduced-motion users. The design uses no generic photos or fabricated screenshots.
 
 All interactive elements expose focus rings. Navigation uses active route indicators and a keyboard-operable mobile Sheet. `next-themes` persists light, dark, or system preference. The page includes a skip link and descriptive portrait alt text.
+
+## Technical skills
+
+The eight-domain Bento grid varies card size and uses Lavender, Mint, Peach, and Indigo surfaces. Cards reveal in staggered order and lift slightly on hover. Concrete technology badges appear only where the repository demonstrates use: Next.js, React, TypeScript, Tailwind CSS, Git, and npm. Other cards are clearly labeled areas of exploration while the owner confirms specific skills. Brand SVGs come from Simple Icons 16.39.0 (CC0-1.0); brand names and marks remain the property of their owners.

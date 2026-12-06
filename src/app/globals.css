@@ -87,6 +87,9 @@ body {
   font-family: var(--font-geist-sans), sans-serif;
   overflow-x: clip;
 }
+main {
+  overflow-x: clip;
+}
 ::selection {
   background: var(--lavender);
   color: #17172b;

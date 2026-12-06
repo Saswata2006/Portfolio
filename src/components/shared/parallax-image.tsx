@@ -25,6 +25,7 @@ export function ParallaxImage({
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
       <motion.div
+        data-parallax
         className="absolute inset-[-24px]"
         style={reduced ? undefined : { y }}
       >
