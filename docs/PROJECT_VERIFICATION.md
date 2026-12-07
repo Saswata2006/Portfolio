@@ -12,6 +12,8 @@ This is the publication boundary for `src/content/projects.ts`. Three owner-name
 
 The Fraud Risk Intelligence report describes a short observation window and small positive test class. The result is a research evaluation, not a measured financial outcome, production detector, or guarantee of performance on new data. Two screenshot files in that repository are explicitly identified there as captures of other applications; they were **not** imported or used here.
 
+The public `reports/final_test_metrics.json` artifact was rechecked for Portfolio 2.1. It records 56,962 test transactions, 75 fraud cases, a 0.390 threshold, confusion matrix `[[56881, 6], [22, 53]]`, precision 0.898305, recall 0.706667, ROC-AUC 0.966213, average precision 0.791712, and F1 0.791045. These are repository-reported values, not independently reproduced measurements. The homepage and case study show a subset with the same attribution and limitations. [Source artifact](https://github.com/Saswata2006/Fraud-Risk-Intelligence/blob/main/reports/final_test_metrics.json).
+
 ## Additional projects awaiting verification
 
 | Project                                       | Available evidence                                                                                                                                            | Repository visibility                                                              | Deployment status                                      | Confirm before publication                                                                                       |

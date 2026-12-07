@@ -1,9 +1,9 @@
 import type { Profile } from '@/types/portfolio'
 export const profile = {
   name: 'Saswataduity Bhuin',
-  headline: 'Building intelligent systems with purpose.',
+  headline: 'Turning data into intelligence.',
   description:
-    'I’m Saswataduity Bhuin, studying Computer Science Engineering at Newton School of Technology with a minor in Finance. I explore software, data, machine learning, and financial analytics.',
+    'Computer Science engineering student at Newton School of Technology with a Finance minor, building intelligent software and exploring data-driven financial solutions.',
   aboutIntro:
     'I’m Saswataduity Bhuin, pursuing a B.Tech in Computer Science Engineering at Newton School of Technology with a minor in Finance. I’m interested in the point where useful software, careful data work, and real human questions meet.',
   learningApproach:
@@ -11,8 +11,12 @@ export const profile = {
   financePerspective:
     'I’m especially interested in the overlap between finance and technology: where data can help frame a question and engineering can make the answer usable.',
   portrait: {
+    src: '/images/professional-portrait.webp',
+    alt: 'Professional colour portrait of Saswataduity Bhuin',
+  },
+  aboutPortrait: {
     src: '/images/sb.jpg',
-    alt: 'Full-colour portrait of Saswataduity Bhuin wearing a red shirt',
+    alt: 'Saswataduity Bhuin standing with folded arms in a red shirt',
   },
   interests: [
     'Data Science & Analytics',

@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { Reveal } from '@/components/shared/reveal'
 import { ProjectGallery } from '@/components/shared/project-media'
 import type { Project } from '@/types/portfolio'
+import { FraudResults } from '@/components/sections/fraud-results'
 
 function StudySection({
   label,
@@ -153,19 +154,22 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
 
       {study.results && study.results.length > 0 && (
         <StudySection label="07 / Evidence" title="Results and evaluation">
-          <div className="grid gap-5 sm:grid-cols-2">
-            {study.results.map((result) => (
-              <div key={result.label} className="bg-mint/25 rounded-2xl p-7">
-                <p className="eyebrow text-accent">{result.label}</p>
-                <p className="mt-5 text-5xl font-semibold tracking-[-.07em]">
-                  {result.value}
-                </p>
-                <p className="text-muted-foreground mt-5 text-sm leading-relaxed">
-                  {result.context}
-                </p>
-              </div>
-            ))}
-          </div>
+          {project.slug === 'fraud-risk-intelligence' && <FraudResults />}
+          {project.slug !== 'fraud-risk-intelligence' && (
+            <div className="grid gap-5 sm:grid-cols-2">
+              {study.results.map((result) => (
+                <div key={result.label} className="bg-mint/25 rounded-2xl p-7">
+                  <p className="eyebrow text-accent">{result.label}</p>
+                  <p className="mt-5 text-5xl font-semibold tracking-[-.07em]">
+                    {result.value}
+                  </p>
+                  <p className="text-muted-foreground mt-5 text-sm leading-relaxed">
+                    {result.context}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
         </StudySection>
       )}
 
@@ -227,6 +231,16 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
       {project.images.length > 0 && (
         <StudySection label="Visual record" title="Project gallery">
           <ProjectGallery images={project.images} />
+        </StudySection>
+      )}
+
+      {study.lessons && study.lessons.length > 0 && (
+        <StudySection label="Reflection" title="Lessons learned">
+          <ul className="text-muted-foreground list-disc space-y-3 pl-5">
+            {study.lessons.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </StudySection>
       )}
 

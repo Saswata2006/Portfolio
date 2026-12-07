@@ -6,6 +6,7 @@ export type Profile = {
   learningApproach: string
   financePerspective: string
   portrait: { src: string; alt: string }
+  aboutPortrait: { src: string; alt: string }
   interests: readonly string[]
 }
 export type Education = {
@@ -31,6 +32,7 @@ export type ProjectImage = {
   alt: string
   caption?: string
   orientation?: 'landscape' | 'portrait'
+  browserFrame?: boolean
 }
 
 export type ProjectLink = { label: string; href: `https://${string}` }
@@ -45,6 +47,7 @@ export type ProjectCaseStudy = {
   challenges?: readonly { challenge: string; solution: string }[]
   results?: readonly { label: string; value: string; context: string }[]
   futureImprovements?: readonly string[]
+  lessons?: readonly string[]
   machineLearning?: {
     dataset?: string
     preprocessing?: readonly string[]

@@ -215,7 +215,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={pending}
-        className="bg-indigo hover:bg-indigo/90 focus-visible:ring-ring inline-flex min-h-12 items-center gap-3 rounded-full px-7 py-3 font-medium text-white transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-offset-2 active:translate-y-0 disabled:cursor-wait disabled:opacity-60 disabled:hover:translate-y-0"
+        className="bg-accent text-accent-foreground hover:bg-accent/90 focus-visible:ring-ring inline-flex min-h-12 items-center gap-3 rounded-full px-7 py-3 font-medium transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-offset-2 active:translate-y-0 disabled:cursor-wait disabled:opacity-60 disabled:hover:translate-y-0"
       >
         {pending ? (
           <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />

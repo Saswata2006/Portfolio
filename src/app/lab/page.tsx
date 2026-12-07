@@ -1,21 +1,32 @@
 import { InnerPage } from '@/components/shared/inner-page'
+import {
+  ClassificationExplorer,
+  FinanceExplorer,
+} from '@/components/sections/lab-experiments'
+import { Reveal } from '@/components/shared/reveal'
 export default function LabPage() {
   return (
     <InnerPage
       label="Lab / Exploration"
       title="A place to experiment."
-      intro="An evolving space for experiments in software, data, and intelligent systems. Documented explorations will be published here."
+      intro="Hands-on tools for exploring model evaluation and financial risk. Change the inputs, inspect the formulas, and see what shifts."
       tone="mint"
     >
-      <section className="container-page py-24">
-        <div className="border-border bg-surface rounded-[2rem] border p-10 md:p-16">
-          <p className="eyebrow text-accent">Coming into focus</p>
-          <p className="mt-6 max-w-2xl text-2xl leading-snug">
-            Thoughtful experiments deserve context. This lab will grow as each
-            idea is ready to share.
-          </p>
-        </div>
-      </section>
+      <div className="container-page space-y-10 py-20 lg:py-28">
+        <Reveal>
+          <ClassificationExplorer />
+        </Reveal>
+        <Reveal direction="right">
+          <FinanceExplorer />
+        </Reveal>
+      </div>
     </InnerPage>
   )
 }
+import { pageMetadata } from '@/lib/seo'
+
+export const metadata = pageMetadata(
+  'Lab',
+  'Interactive classification metrics and two-asset portfolio risk and return experiments.',
+  '/lab',
+)

@@ -27,6 +27,16 @@ export function ProjectImageDialog({
         onClick={() => dialog.current?.showModal()}
         className="group border-border bg-surface block w-full overflow-hidden rounded-[1.5rem] border text-left"
       >
+        {image.browserFrame && (
+          <span
+            aria-hidden="true"
+            className="border-border bg-surface-alt flex h-8 items-center gap-1.5 border-b px-4"
+          >
+            <span className="bg-peach size-2 rounded-full" />
+            <span className="bg-mint size-2 rounded-full" />
+            <span className="bg-lavender size-2 rounded-full" />
+          </span>
+        )}
         <span className={`${aspect} relative block overflow-hidden`}>
           <Image
             src={image.src}

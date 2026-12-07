@@ -2,7 +2,7 @@ import { ParallaxImage } from '@/components/shared/parallax-image'
 import type { Project } from '@/types/portfolio'
 
 const visualTones = {
-  lavender: 'bg-indigo text-white',
+  lavender: 'bg-[#34328f] text-white',
   mint: 'bg-mint/75 text-[#17172b]',
   peach: 'bg-peach/80 text-[#17172b]',
 } as const
@@ -46,7 +46,10 @@ export function ProjectVisual({
           <span className="eyebrow opacity-70">{project.mark}</span>
         </div>
         <div>
-          <span className="font-mono text-[clamp(4rem,12vw,10rem)] leading-none font-semibold tracking-[-.12em] opacity-20">
+          <span
+            aria-hidden="true"
+            className="font-mono text-[clamp(4rem,12vw,10rem)] leading-none font-semibold tracking-[-.12em] opacity-70"
+          >
             {project.mark.split(' / ')[0]}
           </span>
           <p className="mt-2 max-w-[13ch] text-[clamp(2.1rem,5vw,5rem)] leading-[.95] font-semibold tracking-[-.07em]">

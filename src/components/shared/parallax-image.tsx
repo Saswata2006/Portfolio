@@ -26,7 +26,7 @@ export function ParallaxImage({
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
       <motion.div
         data-parallax
-        className="absolute inset-[-24px]"
+        className="absolute inset-0"
         style={reduced ? undefined : { y }}
       >
         <Image
@@ -35,7 +35,7 @@ export function ParallaxImage({
           fill
           priority={priority}
           sizes={sizes}
-          className="object-cover transition-transform duration-700 hover:scale-[1.035]"
+          className="object-contain transition-transform duration-700 hover:scale-[1.025]"
         />
       </motion.div>
     </div>

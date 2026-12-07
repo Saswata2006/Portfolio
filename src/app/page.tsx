@@ -8,6 +8,10 @@ import { ParallaxImage } from '@/components/shared/parallax-image'
 import { ProjectVisual } from '@/components/shared/project-visual'
 import { projects } from '@/content/projects'
 import { SkillsBento } from '@/components/sections/skills-bento'
+import { FraudResults } from '@/components/sections/fraud-results'
+import { pageMetadata } from '@/lib/seo'
+
+export const metadata = pageMetadata('Home', profile.description, '/')
 
 export default function HomePage() {
   return (
@@ -20,14 +24,17 @@ export default function HomePage() {
           <div className="relative z-10">
             <Reveal>
               <p className="eyebrow text-accent mb-8">
-                {profile.name} / Computer science engineering
+                {profile.name} / Computer science × Finance
               </p>
               <h1 id="hero-title" className="display max-w-[12ch]">
-                Building <span className="text-accent">intelligent</span>{' '}
-                systems with purpose.
+                Turning data into{' '}
+                <span className="text-accent">intelligence.</span>
               </h1>
               <p className="text-muted-foreground mt-8 max-w-xl text-lg leading-relaxed md:text-xl">
                 {profile.description}
+              </p>
+              <p className="eyebrow text-accent mt-7">
+                Data Science · Machine Learning · Software Engineering
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
                 <Button
@@ -36,7 +43,7 @@ export default function HomePage() {
                   className="bg-accent text-accent-foreground hover:bg-accent/90"
                 >
                   <Link href="/projects">
-                    Explore my work <ArrowUpRight aria-hidden="true" />
+                    Explore my projects <ArrowUpRight aria-hidden="true" />
                   </Link>
                 </Button>
                 <Button
@@ -92,14 +99,17 @@ export default function HomePage() {
       >
         <Reveal direction="left">
           <p className="eyebrow text-accent mb-6">A little about me</p>
-          <div className="bg-peach/35 relative max-w-sm rounded-[2rem] p-5">
+          <figure className="bg-peach/35 relative max-w-sm -rotate-2 rounded-[2rem] p-5 shadow-sm transition-transform duration-500 hover:rotate-0">
             <ParallaxImage
-              src={profile.portrait.src}
-              alt=""
+              src={profile.aboutPortrait.src}
+              alt={profile.aboutPortrait.alt}
               sizes="(min-width:1024px) 28vw, 80vw"
-              className="aspect-square rounded-[1.5rem]"
+              className="bg-surface aspect-[853/1280] rounded-[1.5rem]"
             />
-          </div>
+            <figcaption className="eyebrow text-muted-foreground mt-5 px-1">
+              A quieter moment / {profile.name}
+            </figcaption>
+          </figure>
         </Reveal>
         <Reveal delay={0.1}>
           <h2 className="heading max-w-3xl">
@@ -170,6 +180,11 @@ export default function HomePage() {
                         {project.caseStudy.problem}
                       </p>
                     )}
+                    {project.slug === 'fraud-risk-intelligence' && (
+                      <div className="mt-7">
+                        <FraudResults compact />
+                      </div>
+                    )}
                     <ul
                       className="mt-7 flex flex-wrap gap-2"
                       aria-label={`${project.title} technologies`}
@@ -190,6 +205,18 @@ export default function HomePage() {
                       Explore case study{' '}
                       <ArrowUpRight size={17} aria-hidden="true" />
                     </Link>
+                    {project.links?.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-accent ml-5 inline-flex items-center gap-1 text-sm underline underline-offset-4"
+                      >
+                        {link.label}
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    ))}
                   </Reveal>
                 </article>
               ))}
