@@ -7,6 +7,9 @@ import { Reveal } from '@/components/shared/reveal'
 import { education } from '@/content/education'
 import { profile } from '@/content/profile'
 import { projects } from '@/content/projects'
+import { pageMetadata } from '@/lib/seo'
+
+export const metadata = pageMetadata('About', profile.aboutIntro, '/about')
 
 export default function AboutPage() {
   return (
@@ -20,11 +23,11 @@ export default function AboutPage() {
         <Reveal direction="left">
           <div className="bg-peach/35 relative rounded-[2.5rem] p-3 md:rotate-[-2deg]">
             <ParallaxImage
-              src={profile.portrait.src}
-              alt={profile.portrait.alt}
+              src={profile.aboutPortrait.src}
+              alt={profile.aboutPortrait.alt}
               priority
               sizes="(min-width:768px) 38vw, 90vw"
-              className="bg-surface-alt aspect-[4/5] rounded-[2rem]"
+              className="bg-surface-alt aspect-[853/1280] rounded-[2rem]"
             />
           </div>
           <p className="eyebrow text-muted-foreground mt-5">

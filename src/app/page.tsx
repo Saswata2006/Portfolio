@@ -8,6 +8,9 @@ import { ParallaxImage } from '@/components/shared/parallax-image'
 import { ProjectVisual } from '@/components/shared/project-visual'
 import { projects } from '@/content/projects'
 import { SkillsBento } from '@/components/sections/skills-bento'
+import { pageMetadata } from '@/lib/seo'
+
+export const metadata = pageMetadata('Home', profile.description, '/')
 
 export default function HomePage() {
   return (
@@ -92,14 +95,17 @@ export default function HomePage() {
       >
         <Reveal direction="left">
           <p className="eyebrow text-accent mb-6">A little about me</p>
-          <div className="bg-peach/35 relative max-w-sm rounded-[2rem] p-5">
+          <figure className="bg-peach/35 relative max-w-sm -rotate-2 rounded-[2rem] p-5 shadow-sm transition-transform duration-500 hover:rotate-0">
             <ParallaxImage
-              src={profile.portrait.src}
-              alt=""
+              src={profile.aboutPortrait.src}
+              alt={profile.aboutPortrait.alt}
               sizes="(min-width:1024px) 28vw, 80vw"
-              className="aspect-square rounded-[1.5rem]"
+              className="bg-surface aspect-[853/1280] rounded-[1.5rem]"
             />
-          </div>
+            <figcaption className="eyebrow text-muted-foreground mt-5 px-1">
+              A quieter moment / {profile.name}
+            </figcaption>
+          </figure>
         </Reveal>
         <Reveal delay={0.1}>
           <h2 className="heading max-w-3xl">

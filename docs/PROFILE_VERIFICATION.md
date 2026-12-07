@@ -9,7 +9,7 @@ This document separates owner-confirmed identity and education from skills and a
 - Institution: **Newton School of Technology**.
 - Minor: **Finance**.
 - Positioning: Computer Science engineering student interested in software, data, machine learning, AI, finance, and full-stack engineering. This is an interest statement, not a proficiency or employment claim.
-- Portrait: `public/images/sb.jpg`, 853 × 1280 pixels, shown in its original full colour using Next.js Image.
+- Homepage hero: approved `public/images/professional-portrait.webp`, 1122 × 1402 pixels on disk, shown in full colour using Next.js Image. About page and homepage About preview: `public/images/sb.jpg`, 853 × 1280 pixels, also shown in full colour.
 - Project titles supplied by the owner: Fraud Risk Intelligence, Khoj, and Advocate Portfolio. Evidence-backed descriptions, technology stacks, and conservative case studies are now published; contribution scope, external links, and screenshots still need approval. See `docs/PROJECT_VERIFICATION.md`.
 - Current repository use supports Next.js, React, TypeScript, JavaScript, Tailwind CSS, Git, GitHub, and npm. A tool being used in this repository does not establish proficiency.
 
@@ -48,7 +48,7 @@ Ask the owner which project or repository demonstrates each claimed technology, 
 
 ## Photography needed
 
-The current full-colour portrait is the only confirmed personal photograph. Suggested paths for owner-approved additions:
+The approved professional portrait is the only currently published personal photograph. Suggested paths for owner-approved additions:
 
 - `public/images/profile/professional.webp` — high-resolution professional portrait, ideally at least 1200 px on the long edge.
 - `public/images/profile/casual.webp` — candid image that adds personality to the About page.

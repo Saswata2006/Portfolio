@@ -6,6 +6,7 @@ export type Profile = {
   learningApproach: string
   financePerspective: string
   portrait: { src: string; alt: string }
+  aboutPortrait: { src: string; alt: string }
   interests: readonly string[]
 }
 export type Education = {

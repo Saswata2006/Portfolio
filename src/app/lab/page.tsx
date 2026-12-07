@@ -19,3 +19,10 @@ export default function LabPage() {
     </InnerPage>
   )
 }
+import { pageMetadata } from '@/lib/seo'
+
+export const metadata = pageMetadata(
+  'Lab',
+  'An evolving space for experiments in software, data, and intelligent systems.',
+  '/lab',
+)

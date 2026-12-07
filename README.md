@@ -33,3 +33,5 @@ The visual suite uses headless Chrome, tests six viewport widths in both themes,
 The contact form currently does not deliver messages. `.env.example` lists blank server-only configuration names for the proposed provider and distributed limiter; see `docs/CONTACT_SETUP.md`. Never commit `.env`, `.env.local`, or provider credentials.
 
 See [architecture](docs/ARCHITECTURE.md), [design system](docs/DESIGN_SYSTEM.md), [content inventory](docs/CONTENT_INVENTORY.md), [profile verification](docs/PROFILE_VERIFICATION.md), and [project verification](docs/PROJECT_VERIFICATION.md).
+
+Production SEO uses the confirmed Vercel URL, route-specific metadata, structured data, and generated sitemap and robots files. Preview deployments are configured noindex. See [production readiness](docs/PRODUCTION_READINESS.md) for checks, outstanding setup, and release steps.

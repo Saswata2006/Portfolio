@@ -43,7 +43,7 @@ Do not publish these as completed work without validating ownership, scope, link
 
 ## Assets
 
-- `src/assets/sb.jpg`: legacy profile portrait; copy to `public/images/`.
+- `public/images/professional-portrait.webp`: approved professional portrait used in the homepage hero. `public/images/sb.jpg`: original portrait used in the homepage About preview and on the About page.
 - `src/assets/logo_portfolio.jpeg`: legacy circular header image; copy to `public/branding/`.
 - `public/vite.svg`: Vite starter icon; discard.
 - No bundled font files. New foundation will use Geist and Geist Mono.

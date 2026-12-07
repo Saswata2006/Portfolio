@@ -11,8 +11,12 @@ export const profile = {
   financePerspective:
     'I’m especially interested in the overlap between finance and technology: where data can help frame a question and engineering can make the answer usable.',
   portrait: {
+    src: '/images/professional-portrait.webp',
+    alt: 'Professional colour portrait of Saswataduity Bhuin',
+  },
+  aboutPortrait: {
     src: '/images/sb.jpg',
-    alt: 'Full-colour portrait of Saswataduity Bhuin wearing a red shirt',
+    alt: 'Saswataduity Bhuin standing with folded arms in a red shirt',
   },
   interests: [
     'Data Science & Analytics',

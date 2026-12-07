@@ -9,6 +9,13 @@ import { Reveal } from '@/components/shared/reveal'
 import { socials } from '@/content/socials'
 import { contactDeliveryConfigured } from '@/lib/contact-delivery'
 import { rateLimitConfigured } from '@/lib/contact-rate-limit'
+import { pageMetadata } from '@/lib/seo'
+
+export const metadata = pageMetadata(
+  'Contact',
+  'Contact Saswataduity Bhuin about software, data, and collaboration.',
+  '/contact',
+)
 
 async function hasApprovedResume() {
   try {

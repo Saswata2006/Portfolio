@@ -1,6 +1,13 @@
 import { InnerPage } from '@/components/shared/inner-page'
 import { ProjectCollection } from '@/components/sections/project-collection'
 import { projectCategories, projects } from '@/content/projects'
+import { pageMetadata } from '@/lib/seo'
+
+export const metadata = pageMetadata(
+  'Projects',
+  'Explore research prototypes and software case studies by Saswataduity Bhuin.',
+  '/projects',
+)
 
 const projectCards = projects.map(
   ({
