@@ -1,5 +1,7 @@
 # Production readiness — Phase 10
 
+Portfolio 2.1 adds a functional Lab and repository-attributed fraud evaluation. See [Portfolio 2.1 notes](PORTFOLIO_V2_1.md). The final local browser suite passed; Lighthouse measured 99/100/100/100 mobile and 100/100/100/100 desktop on the homepage. A Turbopack worker-port error blocked the final default build, while the Next.js webpack build passed. Earlier Phase 10 notes below remain historical.
+
 ## Photograph
 
 The approved `public/images/professional-portrait.webp` is the homepage hero photograph. The original `public/images/sb.jpg` is the About-page photograph and appears in the homepage About preview. Both have separate typed references. The WebP is 1122 × 1402 pixels and 2.4 MB on disk; the supplied specification said 1120 × 1400. The JPEG is 853 × 1280 pixels. Next.js Image serves responsive optimized variants. Frames reserve each image's natural ratio and use `object-contain` to preserve the full colour images. Reveal and parallax components remain active.

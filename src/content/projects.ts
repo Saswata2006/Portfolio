@@ -98,6 +98,14 @@ export const projects: readonly Project[] = [
           'No external validation, production monitoring, or payment decision integration is claimed.',
         ],
       },
+      lessons: [
+        'For rare-event classification, average precision and the confusion matrix reveal tradeoffs that accuracy can hide.',
+        'Validation-selected thresholds and calibrated scores need clear separation from explanations of the underlying model.',
+      ],
+      futureImprovements: [
+        'Evaluate on a later, independent transaction period before making claims about generalization.',
+        'Study drift monitoring and review capacity under different alert thresholds.',
+      ],
     },
   },
   {
@@ -153,6 +161,12 @@ export const projects: readonly Project[] = [
         deployment:
           'A public production deployment is not claimed; the local release checklist marks hosted QA and release gates as pending.',
       },
+      lessons: [
+        'Sensitive claim and contact flows are clearer when authorization rules sit in server services and database constraints.',
+      ],
+      futureImprovements: [
+        'Complete hosted accessibility, security, and release checks before claiming production readiness.',
+      ],
     },
   },
   {
@@ -188,6 +202,12 @@ export const projects: readonly Project[] = [
         deployment:
           'The local README describes a review prototype; no public client deployment is claimed.',
       },
+      lessons: [
+        'Typed content makes a confidential professional profile easier to review without publishing unapproved details.',
+      ],
+      futureImprovements: [
+        'Add approved client imagery and content only after privacy review.',
+      ],
     },
   },
 ]

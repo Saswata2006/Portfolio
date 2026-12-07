@@ -405,7 +405,25 @@ try {
     hasTouch: true,
   })
   const m = await mobile.newPage()
-  await m.goto(baseURL)
+  await m.goto(baseURL, { waitUntil: 'networkidle' })
+  const menuHitTarget = await m
+    .getByRole('button', { name: 'Open navigation' })
+    .evaluate((button) => {
+      const rect = button.getBoundingClientRect()
+      const hit = document.elementFromPoint(
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2,
+      )
+      return {
+        buttonReceivesPointer: hit === button || button.contains(hit),
+        coveringElement: hit?.outerHTML.slice(0, 240),
+        scrollY,
+      }
+    })
+  assert.ok(
+    menuHitTarget.buttonReceivesPointer,
+    `mobile menu is covered: ${JSON.stringify(menuHitTarget)}`,
+  )
   await m.getByRole('button', { name: 'Open navigation' }).click()
   await m
     .getByRole('navigation', { name: 'Mobile navigation' })
@@ -435,6 +453,47 @@ try {
   report.interactions.push('touch-capable native scrolling')
   await mobile.close()
 
+  const labContext = await browser.newContext({
+    viewport: { width: 1024, height: 900 },
+  })
+  const labPage = await labContext.newPage()
+  await labPage.goto(`${baseURL}/lab`, { waitUntil: 'networkidle' })
+  const classification = labPage.getByRole('region', {
+    name: 'Classification metrics explorer',
+  })
+  await classification
+    .getByRole('button', { name: 'Load fraud research preset' })
+    .click()
+  assert.equal(
+    await classification
+      .getByRole('spinbutton', { name: 'True positives' })
+      .inputValue(),
+    '53',
+  )
+  assert.ok(await classification.getByText('89.83%').isVisible())
+  await classification
+    .getByRole('spinbutton', { name: 'True positives' })
+    .fill('0')
+  assert.ok(await classification.getByText('0.00%').first().isVisible())
+  const finance = labPage.getByRole('region', {
+    name: 'Risk and return explorer',
+  })
+  await finance
+    .getByRole('spinbutton', { name: 'Allocation to Asset A (%)' })
+    .fill('100')
+  assert.ok(await finance.getByText('8.00%', { exact: true }).isVisible())
+  await finance
+    .getByRole('spinbutton', { name: 'Correlation (−1 to 1)' })
+    .fill('5')
+  assert.equal(
+    await finance
+      .getByRole('spinbutton', { name: 'Correlation (−1 to 1)' })
+      .inputValue(),
+    '1',
+  )
+  report.interactions.push('Lab calculations, preset, and input bounds')
+  await labContext.close()
+
   const reduced = await browser.newContext({
     viewport: { width: 1024, height: 768 },
     reducedMotion: 'reduce',
@@ -457,7 +516,7 @@ try {
   await n.goto(baseURL)
   assert.equal(
     await n
-      .getByRole('heading', { name: /Building intelligent systems/i })
+      .getByRole('heading', { name: /Turning data into intelligence/i })
       .isVisible(),
     true,
   )

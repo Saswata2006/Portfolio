@@ -8,6 +8,8 @@ No original, approved project screenshots are present. Every project has a reser
 
 Recommended captures: desktop **1600 × 1000 px** (16:10) and mobile **750 × 1334 px** (portrait), exported as optimized WebP in sRGB. Preserve readable interface text, remove personal data and secrets, and avoid mockups that imply an unverified feature. A crop may be larger if needed; record its actual aspect through the `orientation` field.
 
+Set `browserFrame: true` for approved desktop browser screenshots when a light browser chrome frame improves context. Portrait mobile captures should use `orientation: 'portrait'`. Captions remain optional but recommended; both layouts use Next.js Image and the keyboard-accessible enlargement dialog. No screenshot is rendered until a real approved image is added to `Project.images`.
+
 | Project                                       | Exact files to request                                                                                                                                                                        |
 | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Fraud Risk Intelligence                       | `public/projects/fraud-risk-intelligence/01-dashboard-overview.webp`, `02-model-performance.webp`, `03-prediction-explanation.webp`, `04-batch-screening.webp`, `05-mobile.webp`              |
